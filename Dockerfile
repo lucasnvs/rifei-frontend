@@ -5,10 +5,12 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:20-alpine
 WORKDIR /app
-COPY --from=base /app/node_modules ./node_modules
+RUN npm install -g serve
 COPY --from=base /app/dist ./dist
+
 ENV PORT=4173
 EXPOSE 4173
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"]
+
+CMD ["serve", "-s", "dist", "-l", "4173"]
