@@ -39,7 +39,7 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<LandingPage onNavigateToLogin={handleNavigateToLogin} />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/rifas" element={<PublicRafflesPage />} />
       <Route path="/rifa/:slug" element={<RafflePublicPage />} />
       

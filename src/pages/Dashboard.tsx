@@ -7,7 +7,7 @@ import SupportPage from './SupportPage';
 import CampaignsPage from './CampaignsPage';
 import DashboardHeader from '../components/DashboardHeader';
 import Sidebar, { SidebarGroup } from '../components/Sidebar';
-import { BlobOne, BlobTwo, RifeiLogo } from '../components/icons';
+import { BlobOne, BlobTwo, WineraLogo } from '../components/icons';
 import Button from '../components/Button';
 import { WelcomeModal } from '../components/WelcomeModal';
 
@@ -96,11 +96,13 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
                     id: 'overview',
                     label: 'Visão Geral',
                     icon: <Clock size={20} />,
+                    path: '/app',
                 },
                 {
                     id: 'campanhas',
                     label: 'Campanhas',
                     icon: <Ticket size={20} />,
+                    path: '/app/campanhas',
                 },
             ],
         },
@@ -111,16 +113,19 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
                     id: 'tutoriais',
                     label: 'Tutoriais',
                     icon: <BookOpen size={20} />,
+                    path: '/app/tutoriais',
                 },
                 {
                     id: 'suporte',
                     label: 'Suporte',
                     icon: <MessageSquare size={20} />,
+                    path: '/app/suporte',
                 },
                 {
                     id: 'configuracoes',
                     label: 'Configurações',
                     icon: <Settings size={20} />,
+                    path: '/app/configuracoes',
                 },
             ],
         },
@@ -131,6 +136,7 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
                     id: 'sugestoes',
                     label: 'Sugestões',
                     icon: <Lightbulb size={20} />,
+                    path: '/app/sugestoes',
                 },
             ]
         },
@@ -141,7 +147,6 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
             <DashboardHeader
                 user={user}
                 onMenuClick={() => setIsMobileMenuOpen(true)}
-                onPageChange={handlePageChange}
                 onLogout={handleLogout}
             />
 
@@ -149,8 +154,6 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
             <div className="flex flex-1 overflow-hidden">
                 <Sidebar
                     groups={sidebarGroups}
-                    currentPage={currentPage}
-                    onPageChange={handlePageChange}
                     isMobileMenuOpen={isMobileMenuOpen}
                     onCloseMobileMenu={closeMobileMenu}
                 />
