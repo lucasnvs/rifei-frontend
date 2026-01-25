@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, Settings, LogOut, ChevronDown } from 'lucide-react';
-import { RifeiLogotype } from './icons';
+import { WineraLogotype } from './icons';
 import { Link, useNavigate } from 'react-router-dom';
 
 interface DashboardHeaderProps {
@@ -38,7 +38,7 @@ export default function DashboardHeader({ user, onMenuClick, onLogout }: Dashboa
                         </button>
 
                         <Link to="/">
-                            <RifeiLogotype className="h-7 sm:h-8 w-auto text-blue-600" />
+                            <WineraLogotype className="h-7 sm:h-8 w-auto text-blue-600" />
                         </Link>
                         <div className="relative">
                             <span
@@ -68,15 +68,15 @@ export default function DashboardHeader({ user, onMenuClick, onLogout }: Dashboa
                             {/* Avatar simples */}
                             <div className="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm">
                                 {/* {getInitials(user.name)} */}
-                                {getInitials('Plataforma Rifei')}
+                                {getInitials('Plataforma Winera')}
                             </div>
 
                             {/* Nome e email */}
                             <div className="text-left hidden sm:block">
                                 {/* <p className="text-sm font-medium text-gray-900">{user.name}</p>
                                 <p className="text-xs text-gray-500">{user.email}</p> */}
-                                <p className="text-sm font-medium text-gray-900">Plataforma Rifei</p>
-                                <p className="text-xs text-gray-500">adm@rifei.com</p>
+                                <p className="text-sm font-medium text-gray-900">Plataforma Winera</p>
+                                <p className="text-xs text-gray-500">adm@winera.com</p>
                             </div>
 
                             {/* Ícone de dropdown */}

@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
 import DashboardLayout from './layouts/DashboardLayout';
 import OverviewPage from './pages/OverviewPage';
 import CampaignsPage from './pages/CampaignsPage';
@@ -41,7 +40,6 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage onNavigateToLogin={handleNavigateToLogin} />} />
-      <Route path="/entrar" element={<LoginPage />} />
       <Route path="/rifas" element={<PublicRafflesPage />} />
       <Route path="/rifa/:slug" element={<RafflePublicPage />} />
       

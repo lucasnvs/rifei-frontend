@@ -1,5 +1,5 @@
 import Button from "./Button"
-import { RifeiLogo } from "./icons"
+import { WineraLogo } from "./icons"
 
 type WelcomeModalProps = {
     isOpen: boolean;
@@ -13,7 +13,7 @@ export const WelcomeModal = ({ isOpen, onClose }: WelcomeModalProps) => {
                 {/* Header do Modal */}
                 <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-white">
                     <div className="flex items-center gap-3 mb-2">
-                        <RifeiLogo />
+                        <WineraLogo />
                         <h2 className="text-2xl font-bold">Bem-vindo ao Rifei!</h2>
                     </div>
                     <div className="flex items-center gap-2">

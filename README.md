@@ -1,4 +1,4 @@
-# Rifei
+# Winera
 
 Plataforma web para criação e gestão de rifas online.
 

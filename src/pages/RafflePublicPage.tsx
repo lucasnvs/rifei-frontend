@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { purchaseTickets, getSoldTickets } from '../services/raffleService';
 import Button from '../components/Button';
-import { RifeiLogotype } from '../components/icons';
+import { WineraLogotype } from '../components/icons';
 
 type FilterType = 'todos' | 'disponiveis' | 'reservados' | 'comprados' | 'meus';
 
@@ -202,7 +202,7 @@ export default function RafflePublicPage() {
             {/* Header */}
             <header className="bg-white border-b-2 border-blue-200 sticky top-0 z-10 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-                    <RifeiLogotype />
+                    <WineraLogotype />
                     <a href="/" className="flex items-center gap-1 sm:gap-2 text-blue-700 hover:text-blue-900 font-medium text-sm sm:text-base">
                         <ArrowLeft size={18} className="sm:w-5 sm:h-5" />
                         <span className="hidden sm:inline">Voltar</span>

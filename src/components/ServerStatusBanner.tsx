@@ -10,7 +10,7 @@ export default function ServerStatusBanner() {
     }
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-[200] bg-red-600 text-white px-4 py-8 shadow-lg h-auto">
+        <div className="fixed bottom-0 left-0 right-0 z-[200] bg-orange-400 text-white px-4 py-8 shadow-lg h-auto">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                     <WifiOff size={20} className="flex-shrink-0" />

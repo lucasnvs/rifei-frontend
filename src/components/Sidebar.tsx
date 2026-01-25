@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import { RifeiLogotype } from './icons';
+import { WineraLogotype } from './icons';
 
 export interface SidebarItem {
     id: string;
@@ -43,7 +43,7 @@ export default function Sidebar({
             >
                 <div className="p-4 border-b border-blue-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <RifeiLogotype className="h-8 w-auto" />
+                        <WineraLogotype className="h-8 w-auto" />
                     </div>
                     <button
                         onClick={onCloseMobileMenu}

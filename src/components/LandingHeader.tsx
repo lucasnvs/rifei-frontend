@@ -1,18 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { RifeiLogotype } from './icons';
+import { WineraLogotype } from './icons';
 import { useAuth } from '../context/AuthContext';
 import { LogOut, User } from 'lucide-react';
+import Button from './Button';
 
-export default function LandingHeader() {
+export default function LandingHeader({ handleNavigateLoginRegister } : { handleNavigateLoginRegister: () => void }) {
     const navigate = useNavigate();
     const { currentUser, logout } = useAuth();
     const [showBetaTooltip, setShowBetaTooltip] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
-
-    const handleNavigateToLogin = () => {
-        navigate('/entrar');
-    };
 
     const handleLogout = () => {
         logout();
@@ -26,14 +23,14 @@ export default function LandingHeader() {
     };
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-blue-200 shadow-sm">
+        <header className="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-blue-200 shadow-sm">
             <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
+                <div className="flex items-center gap-6 h-16">
                     {/* Logo */}
                     <div className="flex items-center">
                         <div className="flex items-center gap-2">
                             <Link to="/">
-                                <RifeiLogotype className="h-8 w-auto text-blue-600" />
+                                <WineraLogotype className="h-8 w-auto text-blue-600" />
                             </Link>
                             <div className="relative">
                                 <span
@@ -58,26 +55,24 @@ export default function LandingHeader() {
 
                     {/* Navigation Links */}
                     <div className="hidden md:flex items-center gap-8">
-                        <a href="#como-funciona" className="text-blue-700 hover:text-blue-900 transition-colors">
+                        <a href="#como-funciona" className="text-sm font-medium text-gray-700 hover:text-blue-900 transition-colors">
                             Como Funciona
                         </a>
-                        <button onClick={() => navigate('/rifas')} className="text-blue-700 hover:text-blue-900 transition-colors">
+                        <button onClick={() => navigate('/rifas')} className="text-sm font-medium text-gray-700 hover:text-blue-900 transition-colors">
                             Rifas Ativas
                         </button>
-                        <a href="#ganhadores" className="text-blue-700 hover:text-blue-900 transition-colors">
+                        <a href="#ganhadores" className="text-sm font-medium text-gray-700 hover:text-blue-900 transition-colors">
                             Ganhadores
                         </a>
-                        <a href="#contato" className="text-blue-700 hover:text-blue-900 transition-colors">
+                        <a href="#contato" className="text-sm font-medium text-gray-700 hover:text-blue-900 transition-colors">
                             Contato
                         </a>
                     </div>
 
                     {/* CTA Buttons */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 ml-auto">
                         {currentUser ? (
                             <>
-
-
                                 <button
                                     onClick={() => navigate('/app/campanhas/criar')}
                                     className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all shadow-md"
@@ -114,20 +109,11 @@ export default function LandingHeader() {
                                 </div>
                             </>
                         ) : (
-                            <>
-                                <button
-                                    onClick={handleNavigateToLogin}
-                                    className="hidden sm:block px-4 py-2 text-blue-700 hover:text-blue-900 transition-colors"
+                                <Button
+                                    onClick={handleNavigateLoginRegister}
                                 >
-                                    Entrar
-                                </button>
-                                <button
-                                    onClick={handleNavigateToLogin}
-                                    className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-brand-principal transition-all shadow-md"
-                                >
-                                    Criar Rifa
-                                </button>
-                            </>
+                                    Cadastrar / Entrar
+                                </Button>
                         )}
                     </div>
                 </div>
