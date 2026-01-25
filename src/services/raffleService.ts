@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || '/api/v1';
+const API_URL = import.meta.env.VITE_API_URL + '/api/v1';
 
 // Callback para marcar servidor como offline
 let onServerError: (() => void) | null = null;
