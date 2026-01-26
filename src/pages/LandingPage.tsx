@@ -3,6 +3,7 @@ import LandingHeader from '../components/LandingHeader';
 import Button from '../components/Button';
 import { useState } from 'react';
 import AuthSidebar from './AuthSidebar';
+import { CreditCard } from 'lucide-react';
 
 function DiagramBackground() {
   return (
@@ -33,7 +34,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <AuthSidebar open={authOpen} onClose={() => setAuthOpen(false)}/>
+      <AuthSidebar open={authOpen} onClose={() => setAuthOpen(false)} />
 
       <LandingHeader handleNavigateLoginRegister={() => setAuthOpen(true)} />
 
@@ -47,9 +48,9 @@ export default function LandingPage() {
 
         <DiagramBackground />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px6 lg:px-8 pt-28 pb-24 border-r border-l">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 border-r border-l">
           <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-6">
-            Venda rifas online <br />
+            Venda RIFAS online <br />
             <span className="text-blue-600">com controle e transparência</span>
           </h1>
 
@@ -75,8 +76,8 @@ export default function LandingPage() {
       </section>
 
       {/* VALUE */}
-      <section className="py-24 px-4 border-t">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <section className="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 border-t border-r border-l">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
               Ferramentas para organizar rifas digitais
@@ -98,6 +99,52 @@ export default function LandingPage() {
               alt="Painel da rifa"
               className="w-full"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 border-t border-r border-l">
+        <div className="grid md:grid-cols-2 gap-12">
+
+          <div className="border px-10 py-8">
+            <div className='mb-4 bg-gray-400 p-4 inline-block'>
+              <CreditCard size={26} />
+            </div>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+              Criação simplificada
+            </h3>
+            <p className="text-gray-600 text-md leading-relaxed">
+              Crie e gerencie suas rifas digitais com facilidade, usando
+              ferramentas intuitivas que simplificam todo o processo.
+            </p>
+          </div>
+
+          <div className="border px-10 py-8">
+            <div className='mb-4 bg-gray-400 p-4 inline-block'>
+              <CreditCard size={26} />
+            </div>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+              Pagamentos automatizados
+            </h3>
+            <p className="text-gray-600 text-md leading-relaxed">
+              Integre métodos de pagamento seguros e automatize a
+              arrecadação, garantindo uma experiência tranquila para você e
+              seus participantes.
+            </p>
+          </div>
+
+          <div className="border px-10 py-8">
+            <div className='mb-4 bg-gray-400 p-4 inline-block'>
+              <CreditCard size={26} />
+            </div>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+              Sorteios transparentes
+            </h3>
+            <p className="text-gray-600 text-md leading-relaxed">
+              Realize sorteios de forma justa e transparente, com registros
+              claros que aumentam a confiança dos participantes.
+            </p>
           </div>
         </div>
       </section>
@@ -124,51 +171,6 @@ export default function LandingPage() {
             estaduais, municipais ou federais aplicáveis a sorteios, promoções
             comerciais ou ações similares.
           </p>
-        </div>
-      </section>
-
-      {/* TRUST */}
-      <section className="py-24 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-12">
-            Tecnologia usada por organizadores em todo o Brasil
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
-            <div>
-              <div className="text-4xl font-bold text-gray-900">10k+</div>
-              <div className="text-gray-500">campanhas criadas</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-gray-900">500k+</div>
-              <div className="text-gray-500">participações registradas</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-gray-900">100%</div>
-              <div className="text-gray-500">controle e rastreabilidade</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="py-28 px-4 bg-gray-900 text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            Comece a organizar sua rifa hoje
-          </h2>
-
-          <p className="text-lg text-gray-300 mb-10">
-            Crie sua conta gratuitamente e tenha controle total da sua campanha.
-          </p>
-
-          <Button
-            size="lg"
-            className="px-12 py-4 text-lg bg-white text-gray-900 hover:bg-gray-100"
-            onClick={() => navigate('/entrar')}
-          >
-            Criar conta grátis
-          </Button>
         </div>
       </section>
 
